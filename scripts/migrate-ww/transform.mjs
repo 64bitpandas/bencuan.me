@@ -1,6 +1,6 @@
-import * as cheerio from 'cheerio';
 import katex from 'katex';
 import { AVATAR, BASE_PATH, SUBSTACK } from './config.mjs';
+import { loadFragment } from './html.mjs';
 
 const attrs = el => JSON.parse(el.attr('data-attrs') || '{}');
 
@@ -23,7 +23,7 @@ export function galleryRows(count) {
 
 /** Turns the body_html of a post into self-contained HTML. */
 export function transformBody(post, { images, slugs }) {
-  const $ = cheerio.load(post.body_html, null, false);
+  const $ = loadFragment(post.body_html);
   const zoomable = src => $('<a class="image-link" data-zoom></a>').attr('href', src);
 
   // Subscription boxes and buttons

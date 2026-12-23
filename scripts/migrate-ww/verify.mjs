@@ -4,11 +4,11 @@
  * Checks the migrated posts against the cached Substack responses, and the built pages in dist/ if there are any.
  * Exits with an error if anything was lost or still depends on Substack's CDN.
  */
-import * as cheerio from 'cheerio';
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { BASE_PATH, DATA_DIR, IMG_URL, ROOT } from './config.mjs';
 import { fetchComments, fetchPosts } from './fetch.mjs';
+import { loadFragment, loadPage } from './html.mjs';
 
 const posts = await fetchPosts(false);
 const comments = await fetchComments(posts, false);
@@ -50,8 +50,8 @@ for (const post of posts) {
   const meta = JSON.parse(readFileSync(join(dir, 'meta.json'), 'utf8'));
   const thread = JSON.parse(readFileSync(join(dir, 'comments.json'), 'utf8'));
 
-  const before = cheerio.load(post.body_html, null, false);
-  const after = cheerio.load(body, null, false);
+  const before = loadFragment(post.body_html);
+  const after = loadFragment(body);
   const same = (what, a, b) => a === b || problems.push(`${post.slug}: ${what} was ${a}, now ${b}`);
 
   // Text: identical apart from what was removed on purpose, and what Substack fills in with a script
@@ -80,12 +80,12 @@ for (const post of posts) {
   same('comment ids', oldThread.map(c => c.id).join(), newThread.map(c => c.id).join());
   same('comment likes', oldThread.map(c => c.reaction_count).join(), newThread.map(c => c.likes).join());
   newThread.forEach((c, i) => {
-    const text = cheerio.load(c.html, null, false);
+    const text = loadFragment(c.html);
     same(`comment ${c.id}`, (oldThread[i].body ?? '').replace(/\s+/g, ''), words(text));
     if (!c.profile) problems.push(`${post.slug}: comment ${c.id} has no profile link`);
     if (c.avatar && !served(c.avatar)) problems.push(`${post.slug}: missing avatar ${c.avatar}`);
   });
-  checkHtml(post.slug, cheerio.load(body, null, false), slugs);
+  checkHtml(post.slug, loadFragment(body), slugs);
 
   totals.posts++;
   totals.images += after('.captioned-image-container img, .image-gallery img').length;
@@ -98,7 +98,7 @@ for (const post of posts) {
 for (const path of ['', ...[...slugs].map(s => `/${s}`)]) {
   const file = join(ROOT, 'dist', BASE_PATH, path, 'index.html');
   if (!existsSync(file)) continue;
-  checkHtml(`dist${path || '/'}`, cheerio.load(readFileSync(file, 'utf8')), slugs);
+  checkHtml(`dist${path || '/'}`, loadPage(readFileSync(file, 'utf8')), slugs);
   totals.pages++;
 }
 
