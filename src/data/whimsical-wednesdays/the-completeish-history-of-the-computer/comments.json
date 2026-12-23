@@ -1,0 +1,33 @@
+[
+  {
+    "id": 61546635,
+    "name": "Vikram Peddinti",
+    "profile": "https://substack.com/@thepaniniman",
+    "avatar": "/img/whimsical-wednesdays/avatars/503eef35-3093-4919-8208-1de2bc2422ad_877x802.webp",
+    "isAuthor": false,
+    "date": "2024-07-10T17:33:51.638Z",
+    "edited": false,
+    "deleted": false,
+    "likes": 0,
+    "likedByAuthor": false,
+    "restacks": 0,
+    "html": "<p>Fun read! I'm a fan of the datapoint 2200 look, I need one on my desk now. How's the Iris CE been? I've been shopping around looking at split keyboards for a few weeks, but not sure if I'm ready to swallow the cost of another keyboard lol</p>",
+    "replies": [
+      {
+        "id": 61559113,
+        "name": "Ben Cuan",
+        "profile": "https://substack.com/@bencuan",
+        "avatar": "/img/whimsical-wednesdays/avatars/6b3c8965-d019-448f-8f88-de3d3cb7e9d4_768x768.webp",
+        "isAuthor": true,
+        "date": "2024-07-10T19:33:06.479Z",
+        "edited": false,
+        "deleted": false,
+        "likes": 1,
+        "likedByAuthor": false,
+        "restacks": 0,
+        "html": "<p>It's been pretty great! Really different and needed a bit of practice + fiddling with layers but im almost back at my regular typing speed. Keebio also has some cheaper and more normal split kb's that might be more what you're looking for</p>",
+        "replies": []
+      }
+    ]
+  }
+]

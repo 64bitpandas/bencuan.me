@@ -6,6 +6,7 @@ import '../sass/blog.scss';
 import { getCollection } from 'astro:content';
 import Button from '../components/button';
 import { Newspaper, Rss } from '@phosphor-icons/react';
+import { WW_DESCRIPTION, WW_OG_IMAGE, WW_PATH, WW_TITLE, wwPosts } from '../utils/whimsical-wednesdays';
 
 const collection = await getCollection('blog');
 const allItems = collection.map(item => ({
@@ -34,7 +35,17 @@ const notesEntry = {
   tags: 'engineering',
   image: 'bensnotes.png',
 };
-const publicationItemsWithResearch = [...publicationItems, researchEntry, notesEntry];
+// Archived Substack posts, always shown first
+const whimsicalWednesdaysEntry = {
+  title: WW_TITLE,
+  date: new Date(wwPosts[0].date),
+  slug: WW_PATH,
+  description: WW_DESCRIPTION,
+  tags: 'foundations',
+  image: WW_OG_IMAGE,
+  pinned: true,
+};
+const publicationItemsWithResearch = [...publicationItems, researchEntry, notesEntry, whimsicalWednesdaysEntry];
 
 // Add special "colors" entry to Play section
 const colorsEntry = {

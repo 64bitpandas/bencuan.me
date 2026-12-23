@@ -1,0 +1,33 @@
+[
+  {
+    "id": 52120693,
+    "name": "ytinirt",
+    "profile": "https://substack.com/@milotrince",
+    "avatar": "/img/whimsical-wednesdays/avatars/20979934-d360-464b-9fe1-c7d31e954586_3024x3024.webp",
+    "isAuthor": false,
+    "date": "2024-03-21T07:00:48.598Z",
+    "edited": true,
+    "deleted": false,
+    "likes": 1,
+    "likedByAuthor": true,
+    "restacks": 0,
+    "html": "<p>writing style reminds of tim urban. and i like this bite sized format. excited for the many whimsy wendsays ahead!</p>",
+    "replies": [
+      {
+        "id": 52120832,
+        "name": "Ben Cuan",
+        "profile": "https://substack.com/@bencuan",
+        "avatar": "/img/whimsical-wednesdays/avatars/6b3c8965-d019-448f-8f88-de3d3cb7e9d4_768x768.webp",
+        "isAuthor": true,
+        "date": "2024-03-21T07:06:57.292Z",
+        "edited": false,
+        "deleted": false,
+        "likes": 0,
+        "likedByAuthor": false,
+        "restacks": 0,
+        "html": "<p>yayy!!! :)</p><p>Haven't read wait but why in a good while, but it was the first blog I ever read and I still carry some of that energy to this day haha</p>",
+        "replies": []
+      }
+    ]
+  }
+]

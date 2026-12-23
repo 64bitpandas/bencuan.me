@@ -1,0 +1,51 @@
+---
+import type { WWComment } from '../../utils/whimsical-wednesdays';
+import { wwDate } from '../../utils/whimsical-wednesdays';
+import Stat from './Stat.astro';
+
+interface Props {
+  comment: WWComment;
+}
+
+const { comment } = Astro.props;
+const name = comment.deleted ? 'Comment deleted' : comment.name;
+---
+
+<li class="ww-comment" id={`comment-${comment.id}`}>
+  {comment.likedByAuthor && <p class="ww-comment-liked">♥&#xFE0E; Liked by Ben Cuan</p>}
+  <div class="ww-comment-head">
+    {
+      comment.avatar && (
+        <a href={comment.profile} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src={comment.avatar} alt="" width="32" height="32" loading="lazy" />
+        </a>
+      )
+    }
+    {
+      comment.profile && !comment.deleted ? (
+        <a class="ww-comment-name" href={comment.profile} target="_blank" rel="noopener">
+          {name}
+        </a>
+      ) : (
+        <span class="ww-comment-name">{name}</span>
+      )
+    }
+    {comment.isAuthor && <span class="ww-comment-author">Author</span>}
+    <time datetime={comment.date}>{wwDate(comment.date)}</time>
+    {comment.edited && <span class="ww-comment-edited">Edited</span>}
+  </div>
+  <div class="ww-comment-body" set:html={comment.html} />
+  <div class="ww-comment-stats">
+    <Stat kind="like" count={comment.likes} />
+    {comment.restacks > 0 && <Stat kind="restack" count={comment.restacks} />}
+  </div>
+  {
+    comment.replies.length > 0 && (
+      <ul class="ww-replies">
+        {comment.replies.map(reply => (
+          <Astro.self comment={reply} />
+        ))}
+      </ul>
+    )
+  }
+</li>
