@@ -11,7 +11,7 @@ import { WW_DESCRIPTION, WW_OG_IMAGE, WW_PATH, WW_TITLE, wwPosts } from '../util
 const collection = await getCollection('blog');
 const allItems = collection.map(item => ({
   ...item.data,
-  slug: '/blog/' + item.slug,
+  slug: '/blog/' + item.id,
 }));
 
 // Categorize posts into Publications and Play based on frontmatter category

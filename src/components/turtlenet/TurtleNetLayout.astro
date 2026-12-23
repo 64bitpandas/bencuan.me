@@ -1,4 +1,5 @@
 ---
+import { render, type CollectionEntry } from 'astro:content';
 import '../../sass/turtlenet.scss';
 import TurtleNetSplash from './TurtleNetSplash.astro';
 import TurtleNetFooter from './TurtleNetFooter.astro';
@@ -21,13 +22,11 @@ interface Props {
   currentSlug: string;
   version: TurtleNetVersion;
   pagesByVersion: Record<TurtleNetVersion, PageInfo[]>;
-  entry: {
-    render: () => Promise<{ Content: any }>;
-  };
+  entry: CollectionEntry<'turtlenet'>;
 }
 
 const { title, pages, currentSlug, version, pagesByVersion, entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const isOldVersion = version !== LATEST_VERSION;
 const bannerColor = getPrimaryColor(LATEST_VERSION);

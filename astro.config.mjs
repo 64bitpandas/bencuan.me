@@ -1,3 +1,4 @@
+import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
@@ -12,6 +13,14 @@ import wikiLinkPlugin from 'remark-wiki-link';
 const SITE = 'https://bencuan.me';
 export default defineConfig({
   site: SITE,
+  // Keep the spaces between inline elements. The default, 'jsx', removes them.
+  compressHTML: true,
+  vite: {
+    build: {
+      // Browsers to keep CSS vendor prefixes for
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
+  },
   integrations: [
     react(),
     AutoImport({
@@ -63,23 +72,25 @@ export default defineConfig({
     mdx(),
   ],
   markdown: {
-    remarkPlugins: [
-      [
-        wikiLinkPlugin,
-        {
-          hrefTemplate: link => `${SITE}/${link}`,
-          wikiLinkClassName: 'internal-link',
-          aliasDivider: '|',
-        },
+    processor: unified({
+      remarkPlugins: [
+        [
+          wikiLinkPlugin,
+          {
+            hrefTemplate: link => `${SITE}/${link}`,
+            wikiLinkClassName: 'internal-link',
+            aliasDivider: '|',
+          },
+        ],
+        [
+          emoji,
+          {
+            accessible: true,
+          },
+        ],
       ],
-      [
-        emoji,
-        {
-          accessible: true,
-        },
-      ],
-    ],
-    gfm: true,
+      gfm: true,
+    }),
     shikiConfig: {
       theme: 'github-light',
     },

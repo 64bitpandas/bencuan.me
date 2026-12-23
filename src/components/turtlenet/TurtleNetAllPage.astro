@@ -1,6 +1,6 @@
 ---
 import '../../sass/turtlenet.scss';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import GoatCounter from '../GoatCounter.astro';
 import {
   LATEST_VERSION,
@@ -24,7 +24,7 @@ const sorted = entries.sort((a, b) => a.data.order - b.data.order);
 
 const rendered = await Promise.all(
   sorted.map(async (entry) => {
-    const { Content } = await entry.render();
+    const { Content } = await render(entry);
     return { entry, Content };
   })
 );

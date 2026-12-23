@@ -1,4 +1,5 @@
 ---
+import { render, type CollectionEntry } from 'astro:content';
 import Layout from './layout.astro';
 import '../sass/blog.scss';
 import '../sass/links.scss';
@@ -8,7 +9,7 @@ import TableOfContents from './toc/TableOfContents.tsx';
 import SubstackEmbed from './SubstackEmbed.tsx';
 
 interface Props {
-  entry: {
+  entry: CollectionEntry<'blog' | 'root'> & {
     data: {
       title: string;
       description?: string;
@@ -19,7 +20,6 @@ interface Props {
       maxTocLevel?: number;
       hideSubstack?: boolean;
     };
-    render: () => Promise<{ Content: any }>;
   };
   currPage: string;
   /** Additional MDX components to merge with default blog components */
@@ -43,7 +43,7 @@ const {
   contentClass = '',
   bodyClass = '',
 } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const imgLink = entry.data.image
   ? 'https://bencuan.me/img/' + entry.data.image

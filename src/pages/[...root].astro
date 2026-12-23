@@ -14,12 +14,12 @@ export const prerender = true;
 export async function getStaticPaths() {
   const entries = await getCollection('root');
   return entries.map(entry => ({
-    params: { root: entry.slug },
+    params: { root: entry.id },
     props: { entry },
   }));
 }
 const { entry } = Astro.props;
-const isResearchPage = entry.slug === 'research';
+const isResearchPage = entry.id === 'research';
 ---
 
 <BlogLayout
