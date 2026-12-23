@@ -1,0 +1,33 @@
+[
+  {
+    "id": 58467729,
+    "name": "Vikram Peddinti",
+    "profile": "https://substack.com/@thepaniniman",
+    "avatar": "/img/whimsical-wednesdays/avatars/503eef35-3093-4919-8208-1de2bc2422ad_877x802.webp",
+    "isAuthor": false,
+    "date": "2024-06-07T18:52:36.795Z",
+    "edited": false,
+    "deleted": false,
+    "likes": 1,
+    "likedByAuthor": true,
+    "restacks": 0,
+    "html": "<p>Just wanted to chime in and say I really enjoy your writing!</p>",
+    "replies": [
+      {
+        "id": 58468042,
+        "name": "Ben Cuan",
+        "profile": "https://substack.com/@bencuan",
+        "avatar": "/img/whimsical-wednesdays/avatars/6b3c8965-d019-448f-8f88-de3d3cb7e9d4_768x768.webp",
+        "isAuthor": true,
+        "date": "2024-06-07T18:56:18.761Z",
+        "edited": false,
+        "deleted": false,
+        "likes": 1,
+        "likedByAuthor": false,
+        "restacks": 0,
+        "html": "<p>ty!! glad u found it 😊</p>",
+        "replies": []
+      }
+    ]
+  }
+]

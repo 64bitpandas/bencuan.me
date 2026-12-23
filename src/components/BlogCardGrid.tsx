@@ -7,7 +7,9 @@ interface BlogCardGridProps {
 }
 
 export default function BlogCardGrid({ items, showBadges = true }: BlogCardGridProps) {
-  const sortedItems = [...items].sort((a, b) => b.date.getTime() - a.date.getTime());
+  const sortedItems = [...items].sort(
+    (a, b) => Number(b.pinned ?? false) - Number(a.pinned ?? false) || b.date.getTime() - a.date.getTime()
+  );
 
   return (
     <div className="blog-card-grid">

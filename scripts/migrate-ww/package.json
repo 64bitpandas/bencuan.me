@@ -1,0 +1,16 @@
+{
+  "name": "migrate-ww",
+  "private": true,
+  "description": "One-off migration of the Whimsical Wednesdays Substack archive",
+  "type": "module",
+  "scripts": {
+    "migrate": "node index.mjs",
+    "refresh": "node index.mjs --refresh",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "cheerio": "1.0.0",
+    "katex": "0.16.11",
+    "sharp": "0.34.5"
+  }
+}

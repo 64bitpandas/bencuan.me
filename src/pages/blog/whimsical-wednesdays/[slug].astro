@@ -1,0 +1,122 @@
+---
+import Layout from '../../../components/layout.astro';
+import Comment from '../../../components/whimsical-wednesdays/Comment.astro';
+import Stat from '../../../components/whimsical-wednesdays/Stat.astro';
+import '../../../sass/whimsical-wednesdays.scss';
+import { WW_OG_IMAGE, WW_PATH, wwDate, wwPosts } from '../../../utils/whimsical-wednesdays';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return wwPosts.map(post => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const image = post.cover ?? `/img/${WW_OG_IMAGE}`;
+---
+
+<Layout
+  title={post.title}
+  description={post.subtitle}
+  image={`https://bencuan.me${image}`}
+  currPage="blog"
+  bodyClass="ww-page"
+>
+  <a class="ww-back" href={WW_PATH}>← whimsical wednesdays: the archive</a>
+  <article>
+    <h1 class="ww-title" data-lastmod={post.date}>{post.title}</h1>
+    {post.subtitle && <p class="ww-subtitle">{post.subtitle}</p>}
+    <div class="ww-byline">
+      <a href={post.author.profile} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src={post.author.avatar} alt="" width="36" height="36" />
+      </a>
+      <div class="ww-meta">
+        <a href={post.author.profile} target="_blank" rel="noopener">{post.author.name}</a>
+        <time datetime={post.date}>{wwDate(post.date)}</time>
+      </div>
+    </div>
+    <div class="ww-stats">
+      <Stat kind="like" count={post.likes} size={20} />
+      <a href="#comments"><Stat kind="comment" count={post.comments} size={20} /></a>
+      <Stat kind="restack" count={post.restacks} size={20} />
+    </div>
+    <div class="ww-body" set:html={post.body} />
+  </article>
+
+  <section class="ww-comments" id="comments">
+    <h2>{post.comments} {post.comments === 1 ? 'Comment' : 'Comments'}</h2>
+    <ul>
+      {post.thread.map(comment => <Comment comment={comment} />)}
+    </ul>
+  </section>
+
+  <dialog class="ww-lightbox" aria-label="Image viewer">
+    <button type="button" data-step="-1" aria-label="Previous image">‹</button>
+    <img alt="" />
+    <button type="button" data-step="1" aria-label="Next image">›</button>
+    <button type="button" data-close aria-label="Close">×</button>
+  </dialog>
+</Layout>
+
+<script>
+  // Lightbox: images are plain links to the full-size file, so they still work without this.
+  const dialog = document.querySelector<HTMLDialogElement>('.ww-lightbox')!;
+  const view = dialog.querySelector('img')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.ww-body a[data-zoom]')];
+  let current = 0;
+
+  const show = (index: number) => {
+    current = (index + links.length) % links.length;
+    view.src = links[current].href;
+    view.alt = links[current].querySelector('img')?.alt ?? '';
+  };
+
+  links.forEach((link, index) =>
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      show(index);
+      dialog.showModal();
+    }),
+  );
+  dialog.addEventListener('click', event => {
+    const step = (event.target as HTMLElement).dataset.step;
+    if (step) show(current + Number(step));
+    else dialog.close();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+
+  // Footnote previews on hover, as on Substack. Clicking still jumps to the footnote.
+  if (matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll<HTMLAnchorElement>('.ww-body .footnote-anchor').forEach(anchor => {
+      const note = document.getElementById(anchor.hash.slice(1))?.parentElement?.querySelector('.footnote-content');
+      if (!note) return;
+      let card: HTMLElement | undefined;
+      let timer = 0;
+      const hide = () => {
+        timer = window.setTimeout(() => {
+          card?.remove();
+          card = undefined;
+        }, 150);
+      };
+      anchor.addEventListener('mouseenter', () => {
+        clearTimeout(timer);
+        if (card) return;
+        card = document.createElement('div');
+        card.className = 'ww-footnote-card';
+        card.innerHTML = note.innerHTML;
+        card.addEventListener('mouseenter', () => clearTimeout(timer));
+        card.addEventListener('mouseleave', hide);
+        document.querySelector('.ww-page')!.append(card);
+        const at = anchor.getBoundingClientRect();
+        const left = Math.min(Math.max(at.left - card.offsetWidth / 2, 16), innerWidth - card.offsetWidth - 16);
+        const above = at.top - card.offsetHeight - 8;
+        card.style.left = `${left + scrollX}px`;
+        card.style.top = `${(above > 0 ? above : at.bottom + 8) + scrollY}px`;
+      });
+      anchor.addEventListener('mouseleave', hide);
+    });
+  }
+</script>

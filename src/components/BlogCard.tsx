@@ -10,6 +10,8 @@ export interface BlogCardItem {
   tags?: string;
   image?: string;
   navImage?: string;
+  /** Shown before all other cards, regardless of date */
+  pinned?: boolean;
 }
 
 interface BlogCardProps {

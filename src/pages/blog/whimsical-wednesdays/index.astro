@@ -1,0 +1,55 @@
+---
+import Layout from '../../../components/layout.astro';
+import Stat from '../../../components/whimsical-wednesdays/Stat.astro';
+import '../../../sass/whimsical-wednesdays.scss';
+import {
+  WW_DESCRIPTION,
+  WW_OG_IMAGE,
+  WW_PATH,
+  WW_TITLE,
+  wwDate,
+  wwMonth,
+  wwPosts,
+} from '../../../utils/whimsical-wednesdays';
+
+const months = Object.entries(Object.groupBy(wwPosts, post => wwMonth(post.date)));
+---
+
+<Layout
+  title={WW_TITLE}
+  description={WW_DESCRIPTION}
+  image={`https://bencuan.me/img/${WW_OG_IMAGE}`}
+  currPage="blog"
+  bodyClass="ww-page ww-archive"
+>
+  <h1 class="ww-archive-title">{WW_TITLE}</h1>
+  <p class="ww-archive-description">{WW_DESCRIPTION}</p>
+  {
+    months.map(([month, posts]) => (
+      <section>
+        <h2 class="ww-month">{month}</h2>
+        {posts!.map(post => (
+          <article class="ww-card">
+            <div class="ww-card-text">
+              <h3>
+                <a href={`${WW_PATH}/${post.slug}`}>{post.title}</a>
+              </h3>
+              <p class="ww-card-subtitle">{post.subtitle}</p>
+              <p class="ww-meta">
+                <time datetime={post.date}>{wwDate(post.date)}</time> • {post.author.name}
+              </p>
+              <div class="ww-card-stats">
+                <Stat kind="like" count={post.likes} size={14} />
+                <Stat kind="comment" count={post.comments} size={14} />
+                <Stat kind="restack" count={post.restacks} size={14} />
+              </div>
+            </div>
+            {post.thumbnail && (
+              <img class="ww-card-cover" src={post.thumbnail} alt="" loading="lazy" decoding="async" />
+            )}
+          </article>
+        ))}
+      </section>
+    ))
+  }
+</Layout>

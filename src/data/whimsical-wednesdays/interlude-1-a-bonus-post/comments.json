@@ -1,0 +1,33 @@
+[
+  {
+    "id": 59619275,
+    "name": "Vikram Peddinti",
+    "profile": "https://substack.com/@thepaniniman",
+    "avatar": "/img/whimsical-wednesdays/avatars/503eef35-3093-4919-8208-1de2bc2422ad_877x802.webp",
+    "isAuthor": false,
+    "date": "2024-06-20T23:45:16.067Z",
+    "edited": false,
+    "deleted": false,
+    "likes": 1,
+    "likedByAuthor": true,
+    "restacks": 0,
+    "html": "<p>ooo exciting - i'm doing buildspace too :) Can't wait to see what you plan to tackle over the next 6 weeks!</p>",
+    "replies": [
+      {
+        "id": 59673509,
+        "name": "Ben Cuan",
+        "profile": "https://substack.com/@bencuan",
+        "avatar": "/img/whimsical-wednesdays/avatars/6b3c8965-d019-448f-8f88-de3d3cb7e9d4_768x768.webp",
+        "isAuthor": true,
+        "date": "2024-06-21T16:07:52.246Z",
+        "edited": false,
+        "deleted": false,
+        "likes": 0,
+        "likedByAuthor": false,
+        "restacks": 0,
+        "html": "<p>likewise! pls send me updates :D</p>",
+        "replies": []
+      }
+    ]
+  }
+]
