@@ -1,10 +1,13 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
+// Entry ids come from the `slug` in an entry's frontmatter, or else from its path.
 const root = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/root' }),
 });
 const blog = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -24,7 +27,7 @@ const blog = defineCollection({
 });
 
 const turtlenet = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/turtlenet' }),
   schema: z.object({
     title: z.string(),
     datePublished: z.date(),
